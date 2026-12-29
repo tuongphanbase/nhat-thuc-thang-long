@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhật thực Thăng Long</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Đại Việt sử ký toàn thư ghi 90 lần nhật thực. Trang này tính lại vị trí mặt trời, mặt trăng từng lần để xem ở Thăng Long có thấy thật không.">
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <p class="ten"><span lang="zh-Hant" class="han" aria-hidden="true">日有食之</span> Nhật thực Thăng Long</p>
+    <h1>Sử ghi ngày ấy mặt&nbsp;trời bị&nbsp;ăn. Thăng&nbsp;Long có thấy không?</h1>
+    <p class="mo">Đại Việt sử ký toàn thư chép 90 lần nhật thực, từ năm 204 trước Công nguyên đến năm 1774. Tính lại đường đi của mặt trăng từng lần: <strong>61 lần có thấy thật</strong>, 12 lần nhật thực chỉ hiện ở nơi khác hoặc rơi vào ban đêm, 13 lần không có nhật thực nào, 3 lần hóa ra là nguyệt thực, và 1 lần chính sử nói báo mà không ứng.</p>
+  </div>
+</header>
+
+<main>
+<section id="troi" aria-labelledby="t-troi">
+  <h2 id="t-troi" class="an">Dựng lại bầu trời</h2>
+  <div class="san" id="san">
+    <svg id="canh" role="img" aria-label="Bầu trời hôm nhật thực"></svg>
+    <div class="nhan" id="nhan" aria-live="polite"></div>
+  </div>
+  <div class="khung dieu">
+    <div class="tua">
+      <button id="chay" type="button" aria-pressed="false">Cho chạy</button>
+      <label for="gio" class="an">Giờ trong ngày</label>
+      <input id="gio" type="range" min="0" max="1000" value="500">
+      <output id="dongho" for="gio"></output>
+    </div>
+    <div class="chon">
+      <fieldset class="noi"><legend class="an">Đứng ở đâu</legend>
+        <label><input type="radio" name="noi" value="TL" checked><span id="ten-tl">Thăng Long</span></label>
+        <label><input type="radio" name="noi" value="cap"><span id="ten-cap">Khai Phong</span></label>
+      </fieldset>
+      <div class="lui"><button id="truoc" type="button">Lần trước</button><button id="sau" type="button">Lần sau</button></div>
+    </div>
+    <div id="ke" class="ke"></div>
+  </div>
+</section>
+
+<section id="tuong" class="khung" aria-labelledby="t-tuong">
+  <h2 id="t-tuong">Tám thế kỷ nhìn từ một chỗ</h2>
+  <p>Mỗi hình là mặt trời lúc khuyết nhiều nhất, nhìn từ Thăng Long, xếp theo thời gian từ nhà Đinh đến hết nhà Lê. Tính ra có <b id="so-thay"></b> lần khuyết từ một phần mười trở lên. Sử chỉ ghi <b id="so-ghi"></b>.</p>
+  <ul class="chu-giai"><li><i class="m-co"></i>sử có ghi</li><li><i class="m-khong"></i>sử im lặng</li><li><i class="m-rong"></i>sử có ghi, Thăng Long không thấy</li></ul>
+  <div id="hang"></div>
+</section>
+
+<section id="chuyen" aria-labelledby="t-chuyen">
+  <div class="khung">
+  <h2 id="t-chuyen">Năm chuyện lộ ra khi tính lại</h2>
+  <div id="ds-chuyen"></div>
+  </div>
+</section>
+
+<section id="so" class="khung" aria-labelledby="t-so">
+  <h2 id="t-so">Cả 90 lần, từng lần một</h2>
+  <p>Bấm vào một dòng để xem nguyên văn chữ Hán, kết quả tính và đoạn sử Trung Hoa cùng ngày nếu có.</p>
+  <div class="loc" id="loc" role="group" aria-label="Lọc theo kết quả"></div>
+  <div class="tim"><label for="tim">Tìm theo năm hoặc đời vua</label><input id="tim" type="search" placeholder="1434, Lê Thái Tông" autocomplete="off"></div>
+  <p id="dem" role="status"></p>
+  <div id="ds"></div>
+</section>
+
+<section id="lang" aria-labelledby="t-lang">
+  <div class="khung">
+  <h2 id="t-lang">Những lần mặt trời gần tắt mà sử không nói gì</h2>
+  <p>Từ năm 968 đến 1789, Thăng Long có <b id="so-lon"></b> lần mặt trời bị che từ chín phần mười bề ngang trở lên. Sử chỉ ghi <b id="so-lon-ghi"></b>. Có thể hôm ấy mây che, có thể ghi chép đã mất, cũng có thể người chép sử không coi là đáng ghi. Phép tính không trả lời được câu đó.</p>
+  <div id="ds-lang"></div>
+  </div>
+</section>
+
+<section id="cach" class="khung" aria-labelledby="t-cach">
+  <h2 id="t-cach">Tính thế nào, tin được đến đâu</h2>
+  <div class="hai">
+  <div>
+  <h3>Từ chữ trong sử ra ngày dương</h3>
+  <p>Sử ghi năm, tháng và thường có ngày can chi, như "tháng 5, ngày Đinh Sửu, mồng một". Ngày can chi lặp lại sau mỗi 60 ngày, không đứt quãng, nên một ngày can chi trong một tháng đã biết chỉ rơi vào một ngày dương. Nhật thực chỉ xảy ra lúc trăng non, tức quanh mồng một, nên có thêm một lần kiểm nữa.</p>
+  <p>Khi ngày can chi và tháng không khớp nhau, trang không tự sửa sử. Dòng ấy được xếp vào nhóm "thấy thật, sử lệch ngày" và nói rõ lệch ở đâu.</p>
+  <p>Ngày trước tháng 10 năm 1582 theo lịch Julius, sau đó theo lịch Gregorius. Tháng âm được dựng theo điểm sóc và trung khí tính bằng thiên văn, nên có thể khác lịch triều đình một ngày hoặc một tháng nhuận.</p>
+  </div>
+  <div>
+  <h3>Từ ngày ra bóng trăng</h3>
+  <p>Vị trí mặt trời và mặt trăng lấy từ bảng lịch thiên văn DE406 của phòng thí nghiệm JPL thuộc NASA. Trái đất quay chậm dần, nên giờ của một nghìn năm trước phải bù thêm một khoảng gọi là ΔT. Trang dùng bảng ΔT của Morrison, Stephenson, Hohenkerk và Zawilski (2021).</p>
+  <p>ΔT càng xa càng kém chắc: khoảng 20 giây ở thời Lê sơ, 45 giây ở thời Lý, hơn năm phút ở thời Triệu Vũ Đế. Mỗi lần đều được tính lại với ΔT lệch hai lần sai số về cả hai phía. Khoảng ghi trong ngoặc là kết quả ấy. Không lần nào đổi từ thấy thành không thấy trong khoảng này.</p>
+  </div>
+  <div>
+  <h3>Đã thử với ai</h3>
+  <p>Trang được so với máy tính nhật thực của NASA cho Hà Nội ở hai thế kỷ, 1201 đến 1300 và 200 đến 101 trước Công nguyên. Cả 73 lần đều trùng. Khi dùng cùng một ΔT, giờ lệch không quá nửa phút ở thế kỷ 13 và không quá 2,6 phút ở thế kỷ 2 trước Công nguyên. ΔT ở đây mới hơn bảng NASA dùng, nên giờ ghi trên trang lệch với NASA trung bình gần 5 phút ở thế kỷ 13.</p>
+  </div>
+  <div>
+  <h3>Còn chưa chắc</h3>
+  <ul>
+    <li>Bản dịch tiếng Việt do Claude dịch từ chữ Hán, chưa có người chuyên môn soát.</li>
+    <li>Chữ Hán lấy từ bản gõ trên Wikisource. Chưa đối chiếu với ảnh bản khắc, nên chưa biết chữ sai nằm ở bản in hay ở người gõ.</li>
+    <li>Sử nhà Thanh chưa được tra. Từ năm 1637 trở đi, để trống nghĩa là chưa đối chiếu.</li>
+    <li>Mọi lần đều tính cho Hà Nội. Trước năm 1010 triều đình ở nơi khác, và từ 1533 đến 1592 vua Lê ở Thanh Hóa, nên độ khuyết ở đó khác đi đôi chút.</li>
+    <li>Khuyết dưới một phần mười rất khó thấy bằng mắt thường. Phép tính nói "có thấy" chỉ nghĩa là bóng trăng có chạm tới.</li>
+    <li>Không ai biết hôm ấy trời có mây hay không.</li>
+  </ul>
+  </div>
+  <div>
+  <h3>Người đi trước</h3>
+  <p>Kiểm nhật thực trong sử Việt là việc giới nghiên cứu đã làm, không phải ý mới của trang này. Có thể tìm đọc:</p>
+  <ul>
+    <li>Okazaki Akira, "Solar and Lunar Eclipse Records in Vietnam from Ancient Times Through to the Nineteenth Century", Springer, 2021, trang 163 đến 223, <a href="https://doi.org/10.1007/978-3-030-62777-5_4">doi 10.1007/978-3-030-62777-5_4</a>.</li>
+    <li>Tanokura và Okazaki, bài tiếng Nhật, 2011.</li>
+    <li>Ho Peng-Yoke, tạp chí JAOS số 84, 1964.</li>
+  </ul>
+  <p>Trang này làm độc lập và chưa đọc được các bài trên, nên kết quả từng lần có thể khác. Phần thêm vào là bản tiếng Việt có hình để nhìn, mã tính để mở, và danh sách những lần thấy được mà sử im lặng.</p>
+  </div>
+  <div>
+  <h3>Nguồn</h3>
+  <ul>
+    <li>Đại Việt sử ký toàn thư và các bộ sử Trung Hoa: bản chữ Hán trên Wikisource (CC BY-SA 4.0) và Kanripo.</li>
+    <li>Lịch thiên văn DE406: NASA JPL. Thư viện Skyfield (giấy phép MIT).</li>
+    <li>Eclipse Predictions by Fred Espenak and Chris O'Byrne (NASA's GSFC), dùng để đối chiếu.</li>
+    <li>Phông chữ Unbounded, Mulish, Noto Serif TC và JP (giấy phép OFL).</li>
+  </ul>
+  <p>Hình cổng thành và tháp dưới chân trời là hình vẽ gợi ý, không phải phục dựng. Mặt trời được vẽ to hơn thật nhiều lần để thấy chỗ khuyết.</p>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="khung"><p>Đọc thêm: <a href="https://tuongphanbase.github.io/dai-viet-su-ky-toan-thu/">Đại Việt sử ký toàn thư, bản đọc từng câu</a>.</p></footer>
+<script src="du-lieu.js"></script>
+<script src="trang.js"></script>
+</body>
+</html>
