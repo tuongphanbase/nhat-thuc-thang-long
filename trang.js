@@ -176,7 +176,7 @@ $('#so-lon').textContent=lon.length;$('#so-lon-ghi').textContent=lon.filter(thay
   for(const k of trongKhoang){const e=DL.ecl[k],r=theoE.get(k);if(!r&&e.m<.1)continue;
     const c=Math.floor((e.d[0]-1)/100)+1;if(c!==tk){if(tk)h+='</div></div>';h+=`<div class="tk"><h3>Thế kỷ ${c}</h3><div class="day">`;tk=c}
     const mat=r&&'CF'.includes(r.k);
-    h+=`<button type="button" class="mt${r?' co':''}" data-k="${k}" aria-label="Năm ${e.d[0]}, ${mat?'Thăng Long không thấy':'khuyết '+pc(e.m)}, ${r?'sử có ghi':'sử không ghi'}">${mat?rong:dia(k,'TL',r?'co':'')}${e.d[0]}</button>`}
+    h+=`<button type="button" class="mt${r?' co':''}" data-k="${k}" aria-label="Năm ${e.d[0]}, ${mat?'Thăng Long không thấy':e.m>=1?'che kín':'khuyết '+pc(e.m)}, ${r?'sử có ghi':'sử không ghi'}">${mat?rong:dia(k,'TL',r?'co':'')}${e.d[0]}</button>`}
   $('#hang').innerHTML=h+'</div></div>';
 })();
 
@@ -207,8 +207,8 @@ function chiTiet(r){
 }
 const boDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 function veDs(){
-  const q=boDau($('#tim').value.trim());
-  const l=REC.filter(r=>(!loai||r.k===loai)&&(!q||boDau(namNgan(r.y)+' '+r.nh).includes(q)));
+  const q=boDau($('#tim').value).split(/[\s,;]+/).filter(Boolean);
+  const l=REC.filter(r=>(!loai||r.k===loai)&&q.every(t=>(' '+boDau(namNgan(r.y)+' '+r.nh)).includes(' '+t)||boDau(r.nh).includes('('+t)));
   $('#dem').textContent=l.length?`Đang hiện ${l.length} lần.`:'Không có lần nào khớp. Thử một năm khác hoặc xóa ô tìm.';
   $('#ds').innerHTML=l.map(r=>`<details class="r k-${r.k}" data-i="${r.i}"><summary>${hinhRec(r)}<span class="nam">${namNgan(r.y)}</span><span class="cau-ngan">${esc(r.v)}<span class="doi">${esc(r.nh)}</span></span><span class="kq">${LOAI[r.k]}${r.e&&'AB'.includes(r.k)?', '+pc(DL.ecl[r.e].m):''}</span></summary></details>`).join('');
 }
